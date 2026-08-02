@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "firestore": "^1.1.6",
+    "safe-buffer": "^5.2.1"
+  }
+}
