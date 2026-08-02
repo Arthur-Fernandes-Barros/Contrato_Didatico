@@ -322,8 +322,6 @@
 
     <!-- Configuração do Firebase -->
     <script type="module">
-      // IMPORTANTE: Cole aqui suas credenciais do Firebase
-      // Nota: Foram adicionados doc e deleteDoc nas importações abaixo
       import { initializeApp } from "https://www.gstatic.com/firebasejs/10.1.0/firebase-app.js";
       import {
         getFirestore,
@@ -364,32 +362,37 @@
             regrasPersonalizadas: window.customRules, // Salva as regras e os status
           });
           alert("Contrato salvo com sucesso no Firebase!");
+
+          // Limpa o formulário após salvar
           document.getElementById("teacherName").value = "";
           document.getElementById("className").value = "";
+          document.getElementById("display-teacher").innerText = "...";
+          document.getElementById("display-class").innerText = "...";
           window.customRules = [];
           renderCustomRules();
         } catch (e) {
           console.error(e);
-          alert("Erro ao salvar. Verifique a configuração do Firebase.");
+          // O alerta agora mostra a mensagem de erro específica do Firebase
+          alert(
+            `Erro ao salvar no Firebase!\nMotivo: ${e.message}\n\nLembre-se de liberar as regras do Firestore e rodar com Live Server.`,
+          );
         }
       };
 
       // Excluir Contrato
       window.deleteContract = async function (docId) {
-        // Exibe uma confirmação antes de excluir
         if (
           confirm(
             "Tem certeza de que deseja excluir este contrato permanentemente?",
           )
         ) {
           try {
-            // Deleta o documento usando o ID específico
             await deleteDoc(doc(db, "contratos", docId));
             alert("Contrato excluído com sucesso!");
-            loadContracts(); // Atualiza a lista na tela
+            loadContracts();
           } catch (e) {
             console.error("Erro ao excluir: ", e);
-            alert("Erro ao excluir o contrato. Verifique sua conexão.");
+            alert(`Erro ao excluir o contrato: ${e.message}`);
           }
         }
       };
@@ -410,8 +413,7 @@
 
           querySnapshot.forEach((doc) => {
             const data = doc.data();
-            const docId = doc.id; // Captura o ID do documento no Firebase
-            // Passando as regras como string JSON para facilitar o repasse para a função de edição
+            const docId = doc.id;
             const regrasJson = encodeURIComponent(
               JSON.stringify(data.regrasPersonalizadas || []),
             );
@@ -432,8 +434,8 @@
             listDiv.appendChild(card);
           });
         } catch (e) {
-          listDiv.innerHTML =
-            '<p style="color:red;">Erro ao conectar com o banco de dados.</p>';
+          console.error(e);
+          listDiv.innerHTML = `<p style="color:red;">Erro ao conectar com o banco de dados: ${e.message}</p>`;
         }
       };
 
@@ -444,7 +446,6 @@
 
     <!-- Lógica Visual e de Regras -->
     <script>
-      // Variável global para armazenar as regras extras
       window.customRules = [];
 
       // Atualização em Tempo Real (Cabeçalho)
@@ -468,7 +469,7 @@
         window.customRules.push({
           id: Date.now(),
           text: ruleText,
-          approved: false, // Toda regra nova começa pendente
+          approved: false,
         });
 
         input.value = "";
@@ -502,7 +503,6 @@
         let hasApprovedRules = false;
 
         window.customRules.forEach((rule) => {
-          // Renderiza na área de gerenciamento
           const row = document.createElement("div");
           row.className = "custom-rule-row";
 
@@ -526,19 +526,17 @@
             `;
           list.appendChild(row);
 
-          // Renderiza na área de impressão APENAS se estiver aprovada
           if (rule.approved) {
             hasApprovedRules = true;
             const printItem = document.createElement("div");
             printItem.className = "rule-item";
-            printItem.style.borderColor = "#2ecc71"; // Cor verde para destacar que é extra
+            printItem.style.borderColor = "#2ecc71";
             printItem.style.color = "#27ae60";
             printItem.innerText = rule.text;
             printGrid.appendChild(printItem);
           }
         });
 
-        // Mostra ou esconde a seção de regras extras no PDF
         printSection.style.display = hasApprovedRules ? "block" : "none";
       }
 
@@ -562,7 +560,6 @@
         document.getElementById("display-teacher").innerText = professor;
         document.getElementById("display-class").innerText = turma;
 
-        // Recupera as regras do JSON
         try {
           window.customRules = JSON.parse(decodeURIComponent(regrasJson));
           renderCustomRules();
