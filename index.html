@@ -1,367 +1,424 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Gerador de Contrato Didático</title>
     <!-- Biblioteca para gerar o PDF -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-    
+
     <style>
-        :root {
-            --primary: #4A90E2;
-            --success: #2ecc71;
-            --danger: #e74c3c;
-            --bg-color: #FFF9E6; 
-            --text-color: #333;
-            --border-radius: 8px;
-        }
+      :root {
+        --primary: #4a90e2;
+        --success: #2ecc71;
+        --danger: #e74c3c;
+        --bg-color: #fff9e6;
+        --text-color: #333;
+        --border-radius: 8px;
+      }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            margin: 0;
-            padding: 20px;
-        }
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        margin: 0;
+        padding: 20px;
+      }
 
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            background: white;
-            padding: 20px;
-            border-radius: var(--border-radius);
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        background: white;
+        padding: 20px;
+        border-radius: var(--border-radius);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
 
-        /* Sistema de Abas */
-        .tabs {
-            display: flex;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #eee;
-        }
+      /* Sistema de Abas */
+      .tabs {
+        display: flex;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #eee;
+      }
 
-        .tab-btn {
-            background: none;
-            border: none;
-            padding: 10px 20px;
-            font-size: 16px;
-            cursor: pointer;
-            color: #666;
-            transition: 0.3s;
-        }
+      .tab-btn {
+        background: none;
+        border: none;
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        color: #666;
+        transition: 0.3s;
+      }
 
-        .tab-btn.active {
-            color: var(--primary);
-            border-bottom: 3px solid var(--primary);
-            font-weight: bold;
-        }
+      .tab-btn.active {
+        color: var(--primary);
+        border-bottom: 3px solid var(--primary);
+        font-weight: bold;
+      }
 
-        .tab-content {
-            display: none;
-        }
+      .tab-content {
+        display: none;
+      }
 
-        .tab-content.active {
-            display: block;
-        }
+      .tab-content.active {
+        display: block;
+      }
 
-        /* Formulários e Botões */
-        .form-group {
-            margin-bottom: 15px;
-            display: flex;
-            gap: 10px;
-            align-items: flex-end;
-        }
+      /* Formulários e Botões */
+      .form-group {
+        margin-bottom: 15px;
+        display: flex;
+        gap: 10px;
+        align-items: flex-end;
+      }
 
-        .form-control {
-            flex: 1;
-        }
+      .form-control {
+        flex: 1;
+      }
 
-        label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: bold;
-        }
+      label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+      }
 
-        input[type="text"] {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            box-sizing: border-box;
-        }
+      input[type="text"] {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+      }
 
-        button {
-            background-color: var(--primary);
-            color: white;
-            border: none;
-            padding: 10px 15px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: bold;
-            transition: 0.2s;
-        }
+      button {
+        background-color: var(--primary);
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: bold;
+        transition: 0.2s;
+      }
 
-        button:hover { filter: brightness(0.9); }
-        .btn-success { background-color: var(--success); }
-        .btn-danger { background-color: var(--danger); }
-        .btn-outline { background-color: transparent; border: 1px solid #ccc; color: #333; }
+      button:hover {
+        filter: brightness(0.9);
+      }
+      .btn-success {
+        background-color: var(--success);
+      }
+      .btn-danger {
+        background-color: var(--danger);
+      }
+      .btn-outline {
+        background-color: transparent;
+        border: 1px solid #ccc;
+        color: #333;
+      }
 
-        /* Grid de Regras Base */
-        .rules-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-            margin-top: 10px;
-            border: 2px solid #D6CAEB;
-            border-radius: 8px;
-            background: white;
-            padding: 10px;
-        }
+      /* Grid de Regras Base */
+      .rules-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-top: 10px;
+        border: 2px solid #d6caeb;
+        border-radius: 8px;
+        background: white;
+        padding: 10px;
+      }
 
-        .rule-item {
-            padding: 15px;
-            text-align: center;
-            border: 1px solid #D6CAEB;
-            font-weight: bold;
-            color: #5A2A2A;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-            border-radius: 4px;
-        }
+      .rule-item {
+        padding: 15px;
+        text-align: center;
+        border: 1px solid #d6caeb;
+        font-weight: bold;
+        color: #5a2a2a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        border-radius: 4px;
+      }
 
-        /* Sistema de Aprovação */
-        .management-section {
-            background: #f8f9fa;
-            border: 1px solid #eee;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-        }
+      /* Sistema de Aprovação */
+      .management-section {
+        background: #f8f9fa;
+        border: 1px solid #eee;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+      }
 
-        .custom-rule-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px;
-            background: white;
-            border: 1px solid #ddd;
-            margin-bottom: 8px;
-            border-radius: 4px;
-        }
+      .custom-rule-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px;
+        background: white;
+        border: 1px solid #ddd;
+        margin-bottom: 8px;
+        border-radius: 4px;
+      }
 
-        .status-badge {
-            padding: 4px 8px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: bold;
-            margin-left: 10px;
-        }
-        
-        .status-pending { background: #ffeaa7; color: #d35400; }
-        .status-approved { background: #55efc4; color: #00b894; }
+      .status-badge {
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: bold;
+        margin-left: 10px;
+      }
 
-        /* Área de Impressão */
-        #print-area {
-            padding: 20px;
-            background: white;
-            border: 1px solid #ccc;
-            margin-top: 20px;
-        }
+      .status-pending {
+        background: #ffeaa7;
+        color: #d35400;
+      }
+      .status-approved {
+        background: #55efc4;
+        color: #00b894;
+      }
 
-        .contract-card {
-            border: 1px solid #eee;
-            padding: 15px;
-            margin-bottom: 10px;
-            border-radius: 4px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .actions-group {
-            display: flex;
-            gap: 8px;
-        }
+      /* Área de Impressão */
+      #print-area {
+        padding: 20px;
+        background: white;
+        border: 1px solid #ccc;
+        margin-top: 20px;
+      }
+
+      .contract-card {
+        border: 1px solid #eee;
+        padding: 15px;
+        margin-bottom: 10px;
+        border-radius: 4px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .actions-group {
+        display: flex;
+        gap: 8px;
+      }
     </style>
-</head>
-<body>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Contrato Didático Digital</h2>
 
-<div class="container">
-    <h2>Contrato Didático Digital</h2>
-    
-    <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('create')">Criar/Editar Contrato</button>
-        <button class="tab-btn" onclick="switchTab('saved')">Contratos Salvos</button>
-    </div>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('create')">
+          Criar/Editar Contrato
+        </button>
+        <button class="tab-btn" onclick="switchTab('saved')">
+          Contratos Salvos
+        </button>
+      </div>
 
-    <!-- ABA 1: CRIAR / EDITAR -->
-    <div id="create" class="tab-content active">
-        
-        <div style="display: flex; gap: 20px; margin-bottom: 20px;">
-            <div class="form-control">
-                <label for="teacherName">Nome do Professor(a):</label>
-                <input type="text" id="teacherName" placeholder="Ex: Professor Rodrigo">
-            </div>
-            <div class="form-control">
-                <label for="className">Turma:</label>
-                <input type="text" id="className" placeholder="Ex: 2º Ano B">
-            </div>
+      <!-- ABA 1: CRIAR / EDITAR -->
+      <div id="create" class="tab-content active">
+        <div style="display: flex; gap: 20px; margin-bottom: 20px">
+          <div class="form-control">
+            <label for="teacherName">Nome do Professor(a):</label>
+            <input
+              type="text"
+              id="teacherName"
+              placeholder="Ex: Professor Rodrigo"
+            />
+          </div>
+          <div class="form-control">
+            <label for="className">Turma:</label>
+            <input type="text" id="className" placeholder="Ex: 2º Ano B" />
+          </div>
         </div>
 
         <!-- Gerenciador de Regras Adicionais -->
         <div class="management-section">
-            <h3>Propor Regras com a Turma</h3>
-            <p style="font-size: 14px; color: #666;">As 8 regras base são obrigatórias. Aqui você pode propor novas regras que precisam ser aprovadas para entrar no contrato final.</p>
-            
-            <div class="form-group">
-                <div class="form-control">
-                    <input type="text" id="newRuleInput" placeholder="Digite uma nova regra sugerida...">
-                </div>
-                <button onclick="addCustomRule()">➕ Propor Regra</button>
-            </div>
+          <h3>Propor Regras com a Turma</h3>
+          <p style="font-size: 14px; color: #666">
+            As 8 regras base são obrigatórias. Aqui você pode propor novas
+            regras que precisam ser aprovadas para entrar no contrato final.
+          </p>
 
-            <div id="custom-rules-list">
-                <!-- Lista de regras propostas aparecerá aqui -->
+          <div class="form-group">
+            <div class="form-control">
+              <input
+                type="text"
+                id="newRuleInput"
+                placeholder="Digite uma nova regra sugerida..."
+              />
             </div>
+            <button onclick="addCustomRule()">➕ Propor Regra</button>
+          </div>
+
+          <div id="custom-rules-list">
+            <!-- Lista de regras propostas aparecerá aqui -->
+          </div>
         </div>
 
-        <div style="margin-top: 20px; display: flex; gap: 10px;">
-            <button onclick="saveContract()">💾 Salvar no Firebase</button>
-            <button class="btn-outline" onclick="downloadPDF()">📄 Baixar PDF do Contrato</button>
+        <div style="margin-top: 20px; display: flex; gap: 10px">
+          <button onclick="saveContract()">💾 Salvar no Firebase</button>
+          <button class="btn-outline" onclick="downloadPDF()">
+            📄 Baixar PDF do Contrato
+          </button>
         </div>
 
         <!-- ÁREA DO PDF (Fica visível para o professor revisar) -->
         <div id="print-area">
-            <h3 style="text-align: center;">Contrato Didático</h3>
-            <p><strong>Professor(a):</strong> <span id="display-teacher">...</span></p>
-            <p><strong>Turma:</strong> <span id="display-class">...</span></p>
-            
-            <p><strong>Regras Base (Imutáveis):</strong></p>
-            <div class="rules-grid">
-                <div class="rule-item">Ter zelo pelos equipamentos</div>
-                <div class="rule-item">Respeitar as diferenças</div>
-                <div class="rule-item">O que acontece fora da sala, fica fora da sala</div>
-                <div class="rule-item">Usar roupas e calçados adequados para a aula</div>
-                <div class="rule-item">Sem palavrões, apelidos e ofensas</div>
-                <div class="rule-item">Não comer nem beber dentro da sala</div>
-                <div class="rule-item">Utilizar os equipamentos quando e como solicitado</div>
-                <div class="rule-item">Ser pontual e organizado</div>
-            </div>
+          <h3 style="text-align: center">Contrato Didático</h3>
+          <p>
+            <strong>Professor(a):</strong> <span id="display-teacher">...</span>
+          </p>
+          <p><strong>Turma:</strong> <span id="display-class">...</span></p>
 
-            <div id="print-custom-section" style="display: none;">
-                <p style="margin-top: 20px;"><strong>Regras Adicionais (Aprovadas pela Turma):</strong></p>
-                <div class="rules-grid" id="print-custom-grid">
-                    <!-- Regras extras entram aqui no PDF -->
-                </div>
+          <p><strong>Regras Base (Imutáveis):</strong></p>
+          <div class="rules-grid">
+            <div class="rule-item">Ter zelo pelos equipamentos</div>
+            <div class="rule-item">Respeitar as diferenças</div>
+            <div class="rule-item">
+              O que acontece fora da sala, fica fora da sala
             </div>
-            
-            <br>
-            <p style="text-align: center; margin-top: 40px;">___________________________________________________<br>Assinatura da Turma / Professor</p>
+            <div class="rule-item">
+              Usar roupas e calçados adequados para a aula
+            </div>
+            <div class="rule-item">Sem palavrões, apelidos e ofensas</div>
+            <div class="rule-item">Não comer nem beber dentro da sala</div>
+            <div class="rule-item">
+              Utilizar os equipamentos quando e como solicitado
+            </div>
+            <div class="rule-item">Ser pontual e organizado</div>
+          </div>
+
+          <div id="print-custom-section" style="display: none">
+            <p style="margin-top: 20px">
+              <strong>Regras Adicionais (Aprovadas pela Turma):</strong>
+            </p>
+            <div class="rules-grid" id="print-custom-grid">
+              <!-- Regras extras entram aqui no PDF -->
+            </div>
+          </div>
+
+          <br />
+          <p style="text-align: center; margin-top: 40px">
+            ___________________________________________________<br />Assinatura
+            da Turma / Professor
+          </p>
         </div>
+      </div>
 
-    </div>
-
-    <!-- ABA 2: CONTRATOS SALVOS -->
-    <div id="saved" class="tab-content">
+      <!-- ABA 2: CONTRATOS SALVOS -->
+      <div id="saved" class="tab-content">
         <h3>Contratos Registrados</h3>
-        <button onclick="loadContracts()" style="margin-bottom: 15px;">🔄 Atualizar Lista</button>
+        <button onclick="loadContracts()" style="margin-bottom: 15px">
+          🔄 Atualizar Lista
+        </button>
         <div id="contracts-list">
-            <p>Carregando contratos...</p>
+          <p>Carregando contratos...</p>
         </div>
+      </div>
     </div>
 
-</div>
+    <!-- Configuração do Firebase -->
+    <script type="module">
+      // IMPORTANTE: Cole aqui suas credenciais do Firebase
+      // Nota: Foram adicionados doc e deleteDoc nas importações abaixo
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.1.0/firebase-app.js";
+      import {
+        getFirestore,
+        collection,
+        addDoc,
+        getDocs,
+        doc,
+        deleteDoc,
+      } from "https://www.gstatic.com/firebasejs/10.1.0/firebase-firestore.js";
 
-<!-- Configuração do Firebase -->
-<script type="module">
-    // IMPORTANTE: Cole aqui suas credenciais do Firebase
-    // Nota: Foram adicionados doc e deleteDoc nas importações abaixo
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.1.0/firebase-app.js";
-    import { getFirestore, collection, addDoc, getDocs, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.1.0/firebase-firestore.js";
+      const firebaseConfig = {
+        apiKey: "AIzaSyBsH79Ikdv9WEa34zfwnUVzP_4_o4Sepyk",
+        authDomain: "contratodidatico2.firebaseapp.com",
+        projectId: "contratodidatico2",
+        storageBucket: "contratodidatico2.firebasestorage.app",
+        messagingSenderId: "198741309198",
+        appId: "1:198741309198:web:d56e123104b54d6605c95f",
+      };
 
-    const firebaseConfig = {
-        apiKey: "SUA_API_KEY",
-        authDomain: "SEU_PROJETO.firebaseapp.com",
-        projectId: "SEU_PROJETO",
-        storageBucket: "SEU_PROJETO.appspot.com",
-        messagingSenderId: "SEU_SENDER_ID",
-        appId: "SEU_APP_ID"
-    };
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+      // Salvar Contrato
+      window.saveContract = async function () {
+        const teacher = document.getElementById("teacherName").value;
+        const studentClass = document.getElementById("className").value;
 
-    // Salvar Contrato
-    window.saveContract = async function() {
-        const teacher = document.getElementById('teacherName').value;
-        const studentClass = document.getElementById('className').value;
-
-        if(!teacher || !studentClass) {
-            alert("Preencha o nome do professor e da turma antes de salvar!");
-            return;
+        if (!teacher || !studentClass) {
+          alert("Preencha o nome do professor e da turma antes de salvar!");
+          return;
         }
 
         try {
-            await addDoc(collection(db, "contratos"), {
-                professor: teacher,
-                turma: studentClass,
-                data: new Date().toLocaleDateString('pt-BR'),
-                regrasPersonalizadas: window.customRules // Salva as regras e os status
-            });
-            alert("Contrato salvo com sucesso no Firebase!");
-            document.getElementById('teacherName').value = '';
-            document.getElementById('className').value = '';
-            window.customRules = [];
-            renderCustomRules();
+          await addDoc(collection(db, "contratos"), {
+            professor: teacher,
+            turma: studentClass,
+            data: new Date().toLocaleDateString("pt-BR"),
+            regrasPersonalizadas: window.customRules, // Salva as regras e os status
+          });
+          alert("Contrato salvo com sucesso no Firebase!");
+          document.getElementById("teacherName").value = "";
+          document.getElementById("className").value = "";
+          window.customRules = [];
+          renderCustomRules();
         } catch (e) {
-            console.error(e);
-            alert("Erro ao salvar. Verifique a configuração do Firebase.");
+          console.error(e);
+          alert("Erro ao salvar. Verifique a configuração do Firebase.");
         }
-    }
+      };
 
-    // Excluir Contrato
-    window.deleteContract = async function(docId) {
+      // Excluir Contrato
+      window.deleteContract = async function (docId) {
         // Exibe uma confirmação antes de excluir
-        if(confirm("Tem certeza de que deseja excluir este contrato permanentemente?")) {
-            try {
-                // Deleta o documento usando o ID específico
-                await deleteDoc(doc(db, "contratos", docId));
-                alert("Contrato excluído com sucesso!");
-                loadContracts(); // Atualiza a lista na tela
-            } catch (e) {
-                console.error("Erro ao excluir: ", e);
-                alert("Erro ao excluir o contrato. Verifique sua conexão.");
-            }
+        if (
+          confirm(
+            "Tem certeza de que deseja excluir este contrato permanentemente?",
+          )
+        ) {
+          try {
+            // Deleta o documento usando o ID específico
+            await deleteDoc(doc(db, "contratos", docId));
+            alert("Contrato excluído com sucesso!");
+            loadContracts(); // Atualiza a lista na tela
+          } catch (e) {
+            console.error("Erro ao excluir: ", e);
+            alert("Erro ao excluir o contrato. Verifique sua conexão.");
+          }
         }
-    }
+      };
 
-    // Carregar Contratos
-    window.loadContracts = async function() {
-        const listDiv = document.getElementById('contracts-list');
-        listDiv.innerHTML = 'Carregando...';
-        
+      // Carregar Contratos
+      window.loadContracts = async function () {
+        const listDiv = document.getElementById("contracts-list");
+        listDiv.innerHTML = "Carregando...";
+
         try {
-            const querySnapshot = await getDocs(collection(db, "contratos"));
-            listDiv.innerHTML = '';
-            
-            if(querySnapshot.empty) {
-                listDiv.innerHTML = '<p>Nenhum contrato salvo ainda.</p>';
-                return;
-            }
+          const querySnapshot = await getDocs(collection(db, "contratos"));
+          listDiv.innerHTML = "";
 
-            querySnapshot.forEach((doc) => {
-                const data = doc.data();
-                const docId = doc.id; // Captura o ID do documento no Firebase
-                // Passando as regras como string JSON para facilitar o repasse para a função de edição
-                const regrasJson = encodeURIComponent(JSON.stringify(data.regrasPersonalizadas || []));
-                
-                const card = document.createElement('div');
-                card.className = 'contract-card';
-                card.innerHTML = `
+          if (querySnapshot.empty) {
+            listDiv.innerHTML = "<p>Nenhum contrato salvo ainda.</p>";
+            return;
+          }
+
+          querySnapshot.forEach((doc) => {
+            const data = doc.data();
+            const docId = doc.id; // Captura o ID do documento no Firebase
+            // Passando as regras como string JSON para facilitar o repasse para a função de edição
+            const regrasJson = encodeURIComponent(
+              JSON.stringify(data.regrasPersonalizadas || []),
+            );
+
+            const card = document.createElement("div");
+            card.className = "contract-card";
+            card.innerHTML = `
                     <div>
                         <strong>Prof:</strong> ${data.professor} <br>
                         <strong>Turma:</strong> ${data.turma} <br>
@@ -372,87 +429,92 @@
                         <button class="btn-danger" onclick="deleteContract('${docId}')">🗑️ Excluir</button>
                     </div>
                 `;
-                listDiv.appendChild(card);
-            });
+            listDiv.appendChild(card);
+          });
         } catch (e) {
-            listDiv.innerHTML = '<p style="color:red;">Erro ao conectar com o banco de dados.</p>';
+          listDiv.innerHTML =
+            '<p style="color:red;">Erro ao conectar com o banco de dados.</p>';
         }
-    }
+      };
 
-    document.querySelector('[onclick="switchTab(\'saved\')"]').addEventListener('click', loadContracts);
-</script>
+      document
+        .querySelector("[onclick=\"switchTab('saved')\"]")
+        .addEventListener("click", loadContracts);
+    </script>
 
-<!-- Lógica Visual e de Regras -->
-<script>
-    // Variável global para armazenar as regras extras
-    window.customRules = [];
+    <!-- Lógica Visual e de Regras -->
+    <script>
+      // Variável global para armazenar as regras extras
+      window.customRules = [];
 
-    // Atualização em Tempo Real (Cabeçalho)
-    document.getElementById('teacherName').addEventListener('input', (e) => {
-        document.getElementById('display-teacher').innerText = e.target.value || '...';
-    });
-    
-    document.getElementById('className').addEventListener('input', (e) => {
-        document.getElementById('display-class').innerText = e.target.value || '...';
-    });
+      // Atualização em Tempo Real (Cabeçalho)
+      document.getElementById("teacherName").addEventListener("input", (e) => {
+        document.getElementById("display-teacher").innerText =
+          e.target.value || "...";
+      });
 
-    // Função para adicionar nova regra à lista
-    function addCustomRule() {
-        const input = document.getElementById('newRuleInput');
+      document.getElementById("className").addEventListener("input", (e) => {
+        document.getElementById("display-class").innerText =
+          e.target.value || "...";
+      });
+
+      // Função para adicionar nova regra à lista
+      function addCustomRule() {
+        const input = document.getElementById("newRuleInput");
         const ruleText = input.value.trim();
 
         if (ruleText === "") return;
 
         window.customRules.push({
-            id: Date.now(),
-            text: ruleText,
-            approved: false // Toda regra nova começa pendente
+          id: Date.now(),
+          text: ruleText,
+          approved: false, // Toda regra nova começa pendente
         });
 
         input.value = "";
         renderCustomRules();
-    }
+      }
 
-    // Função para aprovar/reprovar regra
-    function toggleApproval(id) {
-        const rule = window.customRules.find(r => r.id === id);
+      // Função para aprovar/reprovar regra
+      function toggleApproval(id) {
+        const rule = window.customRules.find((r) => r.id === id);
         if (rule) {
-            rule.approved = !rule.approved;
-            renderCustomRules();
+          rule.approved = !rule.approved;
+          renderCustomRules();
         }
-    }
+      }
 
-    // Função para excluir regra da lista de edição
-    function removeRule(id) {
-        window.customRules = window.customRules.filter(r => r.id !== id);
+      // Função para excluir regra da lista de edição
+      function removeRule(id) {
+        window.customRules = window.customRules.filter((r) => r.id !== id);
         renderCustomRules();
-    }
+      }
 
-    // Atualiza a interface da lista de regras e a área de impressão
-    function renderCustomRules() {
-        const list = document.getElementById('custom-rules-list');
-        const printSection = document.getElementById('print-custom-section');
-        const printGrid = document.getElementById('print-custom-grid');
-        
+      // Atualiza a interface da lista de regras e a área de impressão
+      function renderCustomRules() {
+        const list = document.getElementById("custom-rules-list");
+        const printSection = document.getElementById("print-custom-section");
+        const printGrid = document.getElementById("print-custom-grid");
+
         list.innerHTML = "";
         printGrid.innerHTML = "";
 
         let hasApprovedRules = false;
 
-        window.customRules.forEach(rule => {
-            // Renderiza na área de gerenciamento
-            const row = document.createElement('div');
-            row.className = 'custom-rule-row';
-            
-            const statusSpan = rule.approved 
-                ? '<span class="status-badge status-approved">Aprovada</span>'
-                : '<span class="status-badge status-pending">Pendente</span>';
+        window.customRules.forEach((rule) => {
+          // Renderiza na área de gerenciamento
+          const row = document.createElement("div");
+          row.className = "custom-rule-row";
 
-            const actionBtn = rule.approved
-                ? `<button class="btn-outline" onclick="toggleApproval(${rule.id})">Desaprovar</button>`
-                : `<button class="btn-success" onclick="toggleApproval(${rule.id})">✅ Aprovar</button>`;
+          const statusSpan = rule.approved
+            ? '<span class="status-badge status-approved">Aprovada</span>'
+            : '<span class="status-badge status-pending">Pendente</span>';
 
-            row.innerHTML = `
+          const actionBtn = rule.approved
+            ? `<button class="btn-outline" onclick="toggleApproval(${rule.id})">Desaprovar</button>`
+            : `<button class="btn-success" onclick="toggleApproval(${rule.id})">✅ Aprovar</button>`;
+
+          row.innerHTML = `
                 <div>
                     <span>${rule.text}</span>
                     ${statusSpan}
@@ -462,66 +524,69 @@
                     <button class="btn-danger" onclick="removeRule(${rule.id})">🗑️</button>
                 </div>
             `;
-            list.appendChild(row);
+          list.appendChild(row);
 
-            // Renderiza na área de impressão APENAS se estiver aprovada
-            if (rule.approved) {
-                hasApprovedRules = true;
-                const printItem = document.createElement('div');
-                printItem.className = 'rule-item';
-                printItem.style.borderColor = '#2ecc71'; // Cor verde para destacar que é extra
-                printItem.style.color = '#27ae60';
-                printItem.innerText = rule.text;
-                printGrid.appendChild(printItem);
-            }
+          // Renderiza na área de impressão APENAS se estiver aprovada
+          if (rule.approved) {
+            hasApprovedRules = true;
+            const printItem = document.createElement("div");
+            printItem.className = "rule-item";
+            printItem.style.borderColor = "#2ecc71"; // Cor verde para destacar que é extra
+            printItem.style.color = "#27ae60";
+            printItem.innerText = rule.text;
+            printGrid.appendChild(printItem);
+          }
         });
 
         // Mostra ou esconde a seção de regras extras no PDF
-        printSection.style.display = hasApprovedRules ? 'block' : 'none';
-    }
+        printSection.style.display = hasApprovedRules ? "block" : "none";
+      }
 
-    // Navegação de Abas
-    function switchTab(tabId) {
-        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
-        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-        
-        document.getElementById(tabId).classList.add('active');
-        event.currentTarget.classList.add('active');
-    }
+      // Navegação de Abas
+      function switchTab(tabId) {
+        document
+          .querySelectorAll(".tab-content")
+          .forEach((tab) => tab.classList.remove("active"));
+        document
+          .querySelectorAll(".tab-btn")
+          .forEach((btn) => btn.classList.remove("active"));
 
-    // Edição e Carregamento de Contrato Específico
-    function editContract(professor, turma, regrasJson) {
-        document.getElementById('teacherName').value = professor;
-        document.getElementById('className').value = turma;
-        document.getElementById('display-teacher').innerText = professor;
-        document.getElementById('display-class').innerText = turma;
+        document.getElementById(tabId).classList.add("active");
+        event.currentTarget.classList.add("active");
+      }
+
+      // Edição e Carregamento de Contrato Específico
+      function editContract(professor, turma, regrasJson) {
+        document.getElementById("teacherName").value = professor;
+        document.getElementById("className").value = turma;
+        document.getElementById("display-teacher").innerText = professor;
+        document.getElementById("display-class").innerText = turma;
 
         // Recupera as regras do JSON
         try {
-            window.customRules = JSON.parse(decodeURIComponent(regrasJson));
-            renderCustomRules();
-        } catch(e) {
-            window.customRules = [];
+          window.customRules = JSON.parse(decodeURIComponent(regrasJson));
+          renderCustomRules();
+        } catch (e) {
+          window.customRules = [];
         }
 
-        switchTab('create');
-        document.querySelectorAll('.tab-btn')[0].classList.add('active');
-        document.querySelectorAll('.tab-btn')[1].classList.remove('active');
-    }
+        switchTab("create");
+        document.querySelectorAll(".tab-btn")[0].classList.add("active");
+        document.querySelectorAll(".tab-btn")[1].classList.remove("active");
+      }
 
-    // Geração de PDF
-    function downloadPDF() {
-        const element = document.getElementById('print-area');
+      // Geração de PDF
+      function downloadPDF() {
+        const element = document.getElementById("print-area");
         const opt = {
-            margin:       10,
-            filename:     'Contrato_Didatico_Final.pdf',
-            image:        { type: 'jpeg', quality: 0.98 },
-            html2canvas:  { scale: 2 },
-            jsPDF:        { unit: 'mm', format: 'a4', orientation: 'landscape' }
+          margin: 10,
+          filename: "Contrato_Didatico_Final.pdf",
+          image: { type: "jpeg", quality: 0.98 },
+          html2canvas: { scale: 2 },
+          jsPDF: { unit: "mm", format: "a4", orientation: "landscape" },
         };
         html2pdf().set(opt).from(element).save();
-    }
-</script>
-
-</body>
+      }
+    </script>
+  </body>
 </html>
